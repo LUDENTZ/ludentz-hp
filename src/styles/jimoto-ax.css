@@ -441,3 +441,10 @@
 .jx-hero-flow-to{flex:1;background:var(--jx-green);border-radius:10px;padding:10px 12px;color:#C9D6CF}
 .jx-hero-flow-to b{display:block;color:#fff;font-size:22px;font-weight:900;line-height:1.3}
 .jx-hero--c .jx-hero-lead{font-size:13px;margin-bottom:20px}
+
+/* hero B：写真の下にそれぞれの経歴を置く */
+.jx-hero-b-photos{background:#fff;gap:2px}
+.jx-hero-b-photos figure{position:static}
+.jx-hero-b-photo{position:relative}
+.jx-hero-b-photos img{aspect-ratio:1 / 1;object-position:center 20%}
+.jx-hero-b-photos figure > p{padding:10px 12px 14px;font-size:11.5px;line-height:1.7;color:#2E3330}
