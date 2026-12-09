@@ -31,21 +31,13 @@ export default function Pillars() {
   const secondary = [
     {
       n: '002',
-      en: <>Sales<br />AX</>,
-      ja: 'セールスAX',
+      en: <>Jimoto<br />AX</>,
+      ja: 'じもとAX',
       tag: 'Active',
-      href: '/service/sales-ax',
-      body_en: 'Reduce the work after every sales meeting. We connect HubSpot updates, follow-up emails, tasks, and next-meeting preparation into one operating flow.',
-      body_ja: '商談後のHubSpot更新、フォローメール、タスク、次回準備を一つの流れに。営業担当者の手間を減らし、判断と顧客対応に集中できる運用を設計します。',
-    },
-    {
-      n: '003',
-      en: <>Lead<br />Generation</>,
-      ja: 'リード獲得代行',
-      tag: 'Active',
-      href: '/service/lead-generation',
-      body_en: 'We design who to sell to, build the list, and reach out for you. You pay only when a qualified meeting happens.',
-      body_ja: '誰に売るかの設計から、リスト作成、アプローチまでを一貫して代行。条件に合う商談が生まれたときだけ費用が発生する、完全成果報酬です。',
+      href: '/jimoto-ax',
+      featured: true,
+      body_en: 'For regional companies with 10 to 50 people. We replace the work that eats the most time with AI systems, starting with a free diagnosis and prototype.',
+      body_ja: '地方の中小企業（従業員10〜50名）向け。営業の記録、受発注、日報など、いちばん時間を取られている仕事をAIの仕組みに置き換えます。業務診断と試作品は無料です。',
     },
   ];
 
@@ -53,11 +45,11 @@ export default function Pillars() {
     <section className="section" id="work">
       <div className="section-head">
         <div className="section-kicker">
-          <span className="show-en">Three pillars</span>
+          <span className="show-en">Two pillars</span>
           <span className="show-ja">事業内容</span>
         </div>
         <h2 className="section-title reveal">
-          <span className="show-en">Three pillars,<br />one <span className="ja">秩序</span>.</span>
+          <span className="show-en">Two pillars,<br />one <span className="ja">秩序</span>.</span>
         </h2>
       </div>
 
