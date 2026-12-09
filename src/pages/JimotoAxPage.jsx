@@ -344,7 +344,13 @@ export default function JimotoAxPage() {
           <div className="jx-hero-top">
             <p className="jx-hero-for"><span>地方の中小企業（従業員10〜50名）の経営者様へ</span></p>
             <h1 className="jx-h1">採れないなら、<br /><span className="jx-mk">仕組みで回す。</span></h1>
-            <p className="jx-hero-what">FAXの打ち直し、日報、見積、月末の転記。<br />御社でいちばん時間を取られている仕事から、<br /><b>AIの仕組みに置き換えます。</b></p>
+            <div className="jx-hero-swap">
+              <ul aria-label="時間を取られている仕事の例">
+                {['FAXの打ち直し', '日報', '見積', '月末の転記'].map((task) => <li key={task}>{task}</li>)}
+              </ul>
+              <div className="jx-hero-swap-arrow" aria-hidden="true">▼</div>
+              <p>御社でいちばん時間を取られている仕事から<b>AIの仕組みに置き換えます</b></p>
+            </div>
             <div className="jx-hero-people">
               {heroPeople.map((person) => (
                 <article className="jx-hero-person" key={person.name}>
@@ -361,7 +367,7 @@ export default function JimotoAxPage() {
           </div>
           <div className="jx-hero-body">
             <p className="jx-hero-only">診断から運用まで、創業者のこの2人が担当します。</p>
-            <p className="jx-hero-note">業務診断と試作品まで無料・オンライン1時間</p>
+            <ul className="jx-hero-facts"><li>業務診断 <b>0円</b></li><li>試作品 <b>0円</b></li><li>オンライン <b>1時間</b></li></ul>
             <BookCta cta="hero" />
             <a className="jx-hero-demo-link" href="#demo" data-cta="hero-demo">まずは実際の画面で見る（1分）</a>
           </div>
