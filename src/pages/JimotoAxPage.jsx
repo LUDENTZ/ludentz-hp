@@ -244,6 +244,21 @@ function Hero() {
   return (
     <section className="jx-hero jx-hero--b">
       <div className="jx-hero-b-copy">
+        <svg className="jx-hero-orbit" viewBox="-200 -200 400 400" aria-hidden="true">
+          <g className="jx-orbit jx-orbit--1">
+            <circle r="178" strokeDasharray="1 9" />
+            <circle cx="178" cy="0" r="4" className="jx-orbit-dot" />
+            <circle cx="-126" cy="-126" r="2.5" className="jx-orbit-dot" />
+          </g>
+          <g className="jx-orbit jx-orbit--2">
+            <circle r="132" strokeDasharray="26 12" />
+            <circle cx="0" cy="-132" r="3.5" className="jx-orbit-dot" />
+          </g>
+          <g className="jx-orbit jx-orbit--3">
+            <circle r="88" strokeDasharray="3 7" />
+            <circle cx="-88" cy="0" r="3" className="jx-orbit-dot" />
+          </g>
+        </svg>
         <p className="jx-hero-for"><span>地方の中小企業（従業員10〜50名）の経営者様へ</span></p>
         <h1 className="jx-h1">採れないなら、<br /><span className="jx-mk">仕組みで回す。</span></h1>
         <p className="jx-hero-lead">御社でいちばん時間を取られている仕事を、<br /><b>AIの仕組みに置き換えます。</b></p>

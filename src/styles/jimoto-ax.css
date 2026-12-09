@@ -456,3 +456,16 @@
 .jx-hero-b-photos ul{padding:10px 10px 14px}
 .jx-hero-b-photos li{font-size:11.5px;letter-spacing:-.01em;padding-left:12px}
 .jx-hero-b-photos li{white-space:pre-line}
+
+/* ---------- hero：見出しの後ろで、薄い輪がゆっくり回る ---------- */
+.jx-hero-b-copy{position:relative;overflow:hidden}
+.jx-hero-b-copy > :not(.jx-hero-orbit){position:relative;z-index:1}
+.jx-hero-orbit{position:absolute;left:50%;top:50%;width:430px;height:430px;margin:-205px 0 0 -215px;pointer-events:none;opacity:.5}
+.jx-orbit{transform-origin:0 0;animation:jx-spin 90s linear infinite}
+.jx-orbit circle{fill:none;stroke:var(--jx-green);stroke-opacity:.22;stroke-width:1.2}
+.jx-orbit .jx-orbit-dot{fill:var(--jx-green);fill-opacity:.28;stroke:none}
+.jx-orbit--2{animation-duration:60s;animation-direction:reverse}
+.jx-orbit--2 circle{stroke-opacity:.16;stroke-width:1.6}
+.jx-orbit--3{animation-duration:40s}
+@keyframes jx-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.jx-orbit{animation:none}}
