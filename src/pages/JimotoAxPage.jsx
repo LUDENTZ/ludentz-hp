@@ -240,6 +240,92 @@ function CaseCard({ item }) {
   );
 }
 
+const heroTasks = ['FAXの打ち直し', '日報', '見積', '月末の転記'];
+
+function HeroCta() {
+  return (
+    <>
+      <BookCta cta="hero" />
+      <p className="jx-hero-free">業務診断と試作品まで<b>0円</b>・オンライン1時間</p>
+      <a className="jx-hero-demo-link" href="#demo" data-cta="hero-demo">まずは実際の画面で見る（1分）</a>
+    </>
+  );
+}
+
+function Hero({ variant }) {
+  const eyebrow = <p className="jx-hero-for"><span>地方の中小企業（従業員10〜50名）の経営者様へ</span></p>;
+  const title = <h1 className="jx-h1">採れないなら、<br /><span className="jx-mk">仕組みで回す。</span></h1>;
+
+  // A：余白で見せる。言葉とボタンだけを上に置き、2人は小さく添える
+  if (variant === 'a') {
+    return (
+      <section className="jx-hero jx-hero--a">
+        {eyebrow}
+        {title}
+        <p className="jx-hero-lead">御社でいちばん時間を取られている仕事を、<br /><b>AIの仕組みに置き換えます。</b></p>
+        <p className="jx-hero-tasks">{heroTasks.join('　/　')}</p>
+        <HeroCta />
+        <div className="jx-hero-duo">
+          {heroPeople.map((person) => (
+            <div className="jx-hero-duo-person" key={person.name}>
+              <img src={`${ASSETS}/${person.photo}`} alt={person.name} width="512" height="512" />
+              <div><small>{person.role}</small><b>{person.name}</b><span>{person.tag}</span></div>
+            </div>
+          ))}
+          <p>診断から運用まで、創業者のこの2人が担当します。</p>
+        </div>
+      </section>
+    );
+  }
+
+  // B：人で見せる。2人の写真を大きく並べ、その上に言葉を置く
+  if (variant === 'b') {
+    return (
+      <section className="jx-hero jx-hero--b">
+        <div className="jx-hero-b-copy">
+          {eyebrow}
+          {title}
+          <p className="jx-hero-lead">御社でいちばん時間を取られている仕事を、<br /><b>AIの仕組みに置き換えます。</b></p>
+        </div>
+        <div className="jx-hero-b-photos">
+          {heroPeople.map((person) => (
+            <figure key={person.name}>
+              <img src={`${ASSETS}/${person.photo}`} alt={person.name} width="512" height="512" />
+              <figcaption><small>{person.role}</small><b>{person.name}</b><span>{person.tag}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="jx-hero-b-band">診断から運用まで、創業者のこの2人が担当します。</p>
+        <div className="jx-hero-b-cta"><HeroCta /></div>
+      </section>
+    );
+  }
+
+  // C：変化で見せる。いまの仕事 → AIの仕組み、を1行の図にする
+  return (
+    <section className="jx-hero jx-hero--c">
+      {eyebrow}
+      {title}
+      <div className="jx-hero-flow">
+        <div className="jx-hero-flow-from"><small>いま、人がやっている</small>{heroTasks.map((task) => <span key={task}>{task}</span>)}</div>
+        <div className="jx-hero-flow-arrow" aria-hidden="true">→</div>
+        <div className="jx-hero-flow-to"><small>これからは</small><b>AIの<br />仕組み</b></div>
+      </div>
+      <p className="jx-hero-lead">御社でいちばん時間を取られている仕事から始めます。</p>
+      <HeroCta />
+      <div className="jx-hero-duo">
+        {heroPeople.map((person) => (
+          <div className="jx-hero-duo-person" key={person.name}>
+            <img src={`${ASSETS}/${person.photo}`} alt={person.name} width="512" height="512" />
+            <div><small>{person.role}</small><b>{person.name}</b><span>{person.tag}</span></div>
+          </div>
+        ))}
+        <p>診断から運用まで、創業者のこの2人が担当します。</p>
+      </div>
+    </section>
+  );
+}
+
 export default function JimotoAxPage() {
   const [checks, setChecks] = useState(() => checkItems.map(() => false));
   const [form, setForm] = useState(INITIAL_FORM);
@@ -247,6 +333,12 @@ export default function JimotoAxPage() {
   const [concernEdit, setConcernEdit] = useState(null);
   const [status, setStatus] = useState('idle');
   const formStarted = useRef(false);
+  // FVの比較用（?fv=a|b|c）。採用案が決まったら1つに絞る
+  const [fv, setFv] = useState('a');
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get('fv');
+    if (['a', 'b', 'c'].includes(v)) setFv(v);
+  }, []);
   const [barHidden, setBarHidden] = useState(true);
 
   useEffect(() => {
@@ -340,38 +432,7 @@ export default function JimotoAxPage() {
           <a className="jx-topbar-btn" href="#form" data-cta="topbar">無料診断を予約</a>
         </div>
 
-        <section className="jx-hero">
-          <div className="jx-hero-top">
-            <p className="jx-hero-for"><span>地方の中小企業（従業員10〜50名）の経営者様へ</span></p>
-            <h1 className="jx-h1">採れないなら、<br /><span className="jx-mk">仕組みで回す。</span></h1>
-            <div className="jx-hero-swap">
-              <ul aria-label="時間を取られている仕事の例">
-                {['FAXの打ち直し', '日報', '見積', '月末の転記'].map((task) => <li key={task}>{task}</li>)}
-              </ul>
-              <div className="jx-hero-swap-arrow" aria-hidden="true">▼</div>
-              <p>御社でいちばん時間を取られている仕事から<b>AIの仕組みに置き換えます</b></p>
-            </div>
-            <div className="jx-hero-people">
-              {heroPeople.map((person) => (
-                <article className="jx-hero-person" key={person.name}>
-                  <img src={`${ASSETS}/${person.photo}`} alt={person.name} width="512" height="512" />
-                  <div className="jx-hero-person-body">
-                    <div className="jx-hero-person-role">{person.role}</div>
-                    <div className="jx-hero-person-name">{person.name}</div>
-                    <div className="jx-hero-person-tag">{person.tag}</div>
-                    <p>{person.text}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-          <div className="jx-hero-body">
-            <p className="jx-hero-only">診断から運用まで、創業者のこの2人が担当します。</p>
-            <ul className="jx-hero-facts"><li>業務診断 <b>0円</b></li><li>試作品 <b>0円</b></li><li>オンライン <b>1時間</b></li></ul>
-            <BookCta cta="hero" />
-            <a className="jx-hero-demo-link" href="#demo" data-cta="hero-demo">まずは実際の画面で見る（1分）</a>
-          </div>
-        </section>
+        <Hero variant={fv} />
 
         <section className="jx-why" id="why">
           <Label big ja="なぜ地方なのか" en="WHY LOCAL" />
