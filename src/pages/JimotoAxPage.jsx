@@ -28,7 +28,7 @@ const heroPeople = [
     role: '創業者・代表取締役',
     name: '大平 葵',
     tag: 'マーケ・集客のAX',
-    points: ['PR会社を10年経営、売却', '外資系証券などの\n大型案件で広告運用', '自社の業務を\nAIエージェントで運営'],
+    points: ['PR会社を10年経営、売却', '外資系証券などの\n大型案件で広告運用', '自社業務をAIで運営'],
   },
   {
     photo: 'fv-kobayashi.webp',
