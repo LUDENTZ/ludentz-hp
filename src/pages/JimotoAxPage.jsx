@@ -305,7 +305,7 @@ export default function JimotoAxPage() {
             </p>
             <p className="jx-hero-who">作るのは、AIと業務の両方が分かる実務家2人です。</p>
             <div className="jx-hero-photos">
-              <img className="jx-hero-photo-l" src={`${ASSETS}/fv-ohira.png`} alt="大平 葵" width="288" height="346" />
+              <img className="jx-hero-photo-l" src={`${ASSETS}/fv-ohira.png`} alt="大平 葵" />
               <img className="jx-hero-photo-r" src={`${ASSETS}/fv-kobayashi.png`} alt="小林 勇大" />
               <div className="jx-hero-card jx-hero-card--l">
                 <div className="jx-hero-card-role">創業者・代表取締役</div>
