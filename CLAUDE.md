@@ -32,6 +32,12 @@ React 18 + Vite 6。SSRプレレンダリングで全ルートを静的HTML化�
 - フォームは2つとも `/api/send` に送る。`source` は `src/config/leadGeneration.js` の定数で区別する（申し込み＝`lead_generation`、紹介依存度チェック後の簡易版仮説＝`lead_generation_check`）。必須項目が他のフォームと違うので、項目を変えるときは `api/send.js` の検証も合わせて直す
 - `?v=a|b|c|d` でファーストビューの見出しが切り替わる（営業メールから送るリンク用）。GA4イベントは `cta_click` / `form_start` / `check_complete` / `generate_lead` で、すべて `variant` 付き
 
+## じもとAX LP（/jimoto-ax）
+
+- 地方の中小企業向けの別ブランドLP。LUDENTZのヘッダー・フッターを付けない独立デザインで、下の「デザイン」の規則（既存トークンの再利用、写真のモノクロ処理）は適用しない
+- ページ本体は `src/pages/JimotoAxPage.jsx`、スタイルは `src/styles/jimoto-ax.css`（クラスはすべて `jx-` で始まる）。素材は `public/assets/jimoto-ax/`
+- フォームは `/api/send` に `source: 'jimoto_ax'` で送る。送信後は `src/config/jimotoAx.js` の予約ページURLへ誘導する
+
 ## デザイン
 
 - 新しいスタイルを発明せず、`src/styles/index.css` の既存トークン（`--paper` / `--ink-*` / `--font-ja-mincho` / `--font-mono` / `--border-subtle` 等）とコンポーネントを再利用する
