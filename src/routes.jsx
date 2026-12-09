@@ -10,6 +10,7 @@ import ProspectingAxPage from './pages/ProspectingAxPage';
 import PublishingAxPage from './pages/PublishingAxPage';
 import SalesAxPage from './pages/SalesAxPage';
 import LeadGenerationPage from './pages/LeadGenerationPage';
+import JimotoAxPage from './pages/JimotoAxPage';
 import PrivacyPage from './pages/PrivacyPage';
 
 export const SITE_URL = 'https://ludentz.net';
@@ -188,6 +189,22 @@ export const routes = [
       title: 'リード獲得代行｜誰に売るかの設計から商談まで、完全成果報酬｜LUDENTZ',
       description:
         '法人向けに技術やサービスを提供する会社へ。狙う相手の設計からリスト作成、アプローチまでを一貫して担い、商談が生まれたときだけ費用が発生する完全成果報酬のリード獲得代行。',
+    },
+  },
+  {
+    path: '/jimoto-ax',
+    component: JimotoAxPage,
+    file: 'jimoto-ax/index.html',
+    og: {
+      kicker: 'じもとAX — 地方の中小企業のAIの仕組みづくり',
+      lines: ['人を増やさずに、', '回る会社へ。'],
+      title: 'じもとAX｜人を増やさずに、回る会社へ。',
+      description: '地方の中小企業（従業員10〜50名）向け。営業の記録・受発注・日報の入力と転記を、AIの仕組みに置き換えます。',
+    },
+    seo: {
+      title: 'じもとAX｜人を増やさずに、回る会社へ。地方の中小企業のAIの仕組みづくり',
+      description:
+        '地方の中小企業（従業員10〜50名）の経営者様へ。営業の記録・受発注・日報の入力と転記を、AIの仕組みに置き換えます。業務診断と試作品は無料。創業者2人が診断から運用まで担当します。',
     },
   },
   {

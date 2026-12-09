@@ -12,6 +12,7 @@ import {
   LEAD_GEN_SOURCE,
   LEAD_GEN_VARIANTS,
 } from '../src/config/leadGeneration.js';
+import { JIMOTO_AX_EMPLOYEES, JIMOTO_AX_SOURCE } from '../src/config/jimotoAx.js';
 
 const escapeHtml = (s = '') =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -26,13 +27,18 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { company, name, email, phone, intent, hp, source, product, variant, score } = req.body || {};
+  const {
+    company, name, email, phone, intent, hp, source, product, variant, score,
+    employees, industry, concern, referrer,
+  } = req.body || {};
   const isSalesAx = source === SALES_AX_SOURCE;
   // リード獲得代行LP：申し込みフォーム（会社名・お名前・メール・商材）と、
   // 紹介依存度チェック後の簡易版仮説の申し込み（メール・商材のみ）
   const isLeadGen = source === LEAD_GEN_SOURCE;
   const isLeadGenCheck = source === LEAD_GEN_CHECK_SOURCE;
   const usesProduct = isLeadGen || isLeadGenCheck;
+  // じもとAX LP：無料の業務診断の申し込み（困りごとは任意）
+  const isJimotoAx = source === JIMOTO_AX_SOURCE;
 
   // honeypot — real users leave this empty
   if (hp) return res.status(200).json({ ok: true });
@@ -41,14 +47,23 @@ export default async function handler(req, res) {
     ? [email, product]
     : isLeadGen
       ? [company, name, email, product]
-      : [company, name, email, intent];
+      : isJimotoAx
+        ? [company, name, email, phone, employees]
+        : [company, name, email, intent];
   if (required.some((value) => !value)) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
   if (!ok(email)) {
     return res.status(400).json({ error: 'Invalid email' });
   }
-  if (usesProduct ? String(product).length > 2000 : String(intent).length > 5000) {
+  if (isJimotoAx) {
+    if (!JIMOTO_AX_EMPLOYEES.includes(employees)) {
+      return res.status(400).json({ error: 'Invalid employees' });
+    }
+    if ([concern, industry, referrer].some((value) => String(value || '').length > 5000)) {
+      return res.status(400).json({ error: 'Text too long' });
+    }
+  } else if (usesProduct ? String(product).length > 2000 : String(intent).length > 5000) {
     return res.status(400).json({ error: usesProduct ? 'Product too long' : 'Intent too long' });
   }
 
@@ -66,7 +81,9 @@ export default async function handler(req, res) {
       ? 'リード獲得代行 LP'
       : isLeadGenCheck
         ? 'リード獲得代行 LP（紹介依存度チェック）'
-        : source || 'general';
+        : isJimotoAx
+          ? 'じもとAX LP'
+          : source || 'general';
   const variantLabel = LEAD_GEN_VARIANTS.includes(variant) ? variant : '(none)';
   const scoreNumber = Number(score);
   const scoreLabel =
@@ -78,17 +95,29 @@ export default async function handler(req, res) {
     ? `[LUDENTZ LP / リード獲得代行・依存度チェック] ${email} — ${oneLine(product)}`
     : isLeadGen
       ? `[LUDENTZ LP / リード獲得代行] ${company} / ${name} — ${oneLine(product)}`
-      : `[LUDENTZ LP${isSalesAx ? ' / セールスAX' : ''}] ${company} / ${name} — ${oneLine(intent)}`;
+      : isJimotoAx
+        ? `[LUDENTZ LP / じもとAX] ${company} / ${name} — 従業員${employees}`
+        : `[LUDENTZ LP${isSalesAx ? ' / セールスAX' : ''}] ${company} / ${name} — ${oneLine(intent)}`;
 
   const rows = isLeadGenCheck
     ? [['Email', email], ['Source', sourceLabel], ['Score', scoreLabel], ['Variant', variantLabel]]
     : isLeadGen
       ? [['Company', company], ['Name', name], ['Email', email], ['Source', sourceLabel], ['Variant', variantLabel]]
-      : [['Company', company], ['Name', name], ['Email', email], ['Phone', phone || '(none)'], ['Source', sourceLabel]];
-  const [bodyLabel, bodyValue] = usesProduct ? ['Product', product] : ['Intent', intent];
+      : isJimotoAx
+        ? [
+          ['Company', company], ['Name', name], ['Email', email], ['Phone', phone],
+          ['Employees', employees], ['Industry', industry || '(未記入)'],
+          ['Referrer', referrer || '(未選択)'], ['Source', sourceLabel],
+        ]
+        : [['Company', company], ['Name', name], ['Email', email], ['Phone', phone || '(none)'], ['Source', sourceLabel]];
+  const [bodyLabel, bodyValue] = usesProduct
+    ? ['Product', product]
+    : isJimotoAx
+      ? ['Concern', concern || '(未記入)']
+      : ['Intent', intent];
 
   const text = [
-    ...rows.map(([label, value]) => `${`${label}:`.padEnd(9)}${value}`),
+    ...rows.map(([label, value]) => `${`${label}:`.padEnd(11)}${value}`),
     '',
     `${bodyLabel}:`,
     bodyValue,
