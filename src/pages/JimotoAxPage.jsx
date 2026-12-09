@@ -344,7 +344,7 @@ export default function JimotoAxPage() {
           <div className="jx-hero-top">
             <p className="jx-hero-for"><span>地方の中小企業（従業員10〜50名）の経営者様へ</span></p>
             <h1 className="jx-h1">採れないなら、<br /><span className="jx-mk">仕組みで回す。</span></h1>
-            <p className="jx-hero-what">FAXの打ち直し、帰ってからの日報、月末の転記。<br />人がやらなくていい仕事を、<b>AIの仕組みに置き換えます。</b></p>
+            <p className="jx-hero-what">FAXの打ち直し、日報、見積、月末の転記。<br />御社でいちばん時間を取られている仕事から、<br /><b>AIの仕組みに置き換えます。</b></p>
             <div className="jx-hero-people">
               {heroPeople.map((person) => (
                 <article className="jx-hero-person" key={person.name}>
@@ -388,7 +388,7 @@ export default function JimotoAxPage() {
         <section className="jx-demo" id="demo">
           <Label ja="デモ動画" en="DEMO" yellow />
           <h2 className="jx-h2 jx-h2--small">説明より先に、<br />動くものを見てください。</h2>
-          <p className="jx-demo-lead">商談の録画を取り込み、内容を読み取り、顧客台帳・担当者のToDo・カレンダーまで自動で反映する。その流れを、実際の画面で1分でお見せします。</p>
+          <p className="jx-demo-lead">営業の記録を例にお見せします。商談の録画を取り込み、内容を読み取り、顧客台帳・担当者のToDo・カレンダーまで自動で反映する。その流れを、実際の画面で1分でお見せします。</p>
           <video src={`${ASSETS}/demo.mp4`} poster={`${ASSETS}/demo-poster.jpg`} controls playsInline preload="none" />
           <BookCta cta="demo" />
           <p className="jx-demo-note">フォーム送信後、空いている日時を選べます</p>
