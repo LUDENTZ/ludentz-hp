@@ -28,14 +28,14 @@ const heroPeople = [
     role: '創業者・代表取締役',
     name: '大平 葵',
     tag: 'マーケ・集客のAX',
-    text: 'PR会社を10年経営後、売却。外資系証券会社などの大型案件で、広告運用の実務を担当。いまは自社の業務をAIエージェントで運営。',
+    points: ['PR会社を10年経営、売却', '外資系証券などの大型案件で広告運用', '自社の業務をAIエージェントで運営'],
   },
   {
     photo: 'fv-kobayashi.webp',
     role: '共同創業者・取締役',
     name: '小林 勇大',
     tag: '営業・管理部門のAX',
-    text: '経営コンサルで企業再生を支援。IPO準備で管理部門を管掌し、いまはCRMと営業の仕組みを設計。',
+    points: ['経営コンサルで企業再生を支援', 'IPO準備で管理部門を管掌', 'CRMと営業の仕組みを設計'],
   },
 ];
 
@@ -255,7 +255,7 @@ function Hero() {
               <img src={`${ASSETS}/${person.photo}`} alt={person.name} width="512" height="512" />
               <figcaption><small>{person.role}</small><b>{person.name}</b><span>{person.tag}</span></figcaption>
             </div>
-            <p>{person.text}</p>
+            <ul>{person.points.map((point) => <li key={point}>{point}</li>)}</ul>
           </figure>
         ))}
       </div>
