@@ -74,13 +74,6 @@ const members = [
   },
 ];
 
-const memberSteps = [
-  ['01', '業務診断', 'お話を伺うのも、2人です。'],
-  ['02', '設計と試作', '話を聞いた本人が、仕組みを組み立てます。'],
-  ['03', '実装と定着', '作った本人が、現場で回るまで見届けます。'],
-  ['04', '運用と改修', '困ったときの相談先も、同じ2人のままです。'],
-];
-
 const promises = [
   ['01', 'システムを納品したら終わり', '現場で使われるまで一緒に進めます。', 'AIの仕組みを入れたら終わり、にはしません。ご契約後の約3か月のうち、6〜8週間は現場の社員に実際に使ってもらう期間です。使った人の声を聞いて、その場で直します。'],
   ['02', '提案書だけで契約を求める', '契約の前に、試作品をお見せします。', '業務診断のあと、御社の1業務を自動化する仕組みを、試作品（モックアップ）にして無料でお見せします。動きを見てから、進めるかどうかを決めてください。'],
@@ -210,6 +203,26 @@ function Steps({ steps, after = false }) {
   );
 }
 
+function CaseCard({ item }) {
+  return (
+    <div className="jx-case">
+      <div className="jx-case-area">{item.area}</div>
+      <h3>{item.from}<br />{item.to}</h3>
+      <div className="jx-case-before">
+        <b>BEFORE</b>
+        <Steps steps={item.before} />
+        <s>{item.beforeText[0]}</s><br /><s>{item.beforeText[1]}</s>
+      </div>
+      <div className="jx-case-arrow" aria-hidden="true">▼</div>
+      <div className="jx-case-after">
+        <b>AFTER</b>
+        <Steps steps={item.after} after />
+        {item.afterText[0]}<br />{item.afterText[1]}
+      </div>
+    </div>
+  );
+}
+
 export default function JimotoAxPage() {
   const [checks, setChecks] = useState(() => checkItems.map(() => false));
   const [form, setForm] = useState(INITIAL_FORM);
@@ -314,12 +327,10 @@ export default function JimotoAxPage() {
           <div className="jx-hero-top">
             <p className="jx-hero-for"><span>地方の中小企業（従業員10〜50名）の経営者様へ</span></p>
             <h1 className="jx-h1">人を増やさずに、<br /><span className="jx-mk">回る会社</span>へ。</h1>
-            <p className="jx-hero-sub">採用が難しい地方こそ、人を増やすより仕組みで回す。</p>
             <p className="jx-hero-what">
               <span className="jx-chip">営業の記録</span><span className="jx-chip">受発注</span><span className="jx-chip">日報</span>の<br />
               入力と転記を、<span className="jx-mk">AIの仕組みに置き換えます。</span>
             </p>
-            <p className="jx-hero-who">作るのは、AIと業務の両方が分かる実務家2人です。</p>
             <div className="jx-hero-photos">
               <img className="jx-hero-photo-l" src={`${ASSETS}/fv-ohira.png`} alt="大平 葵" />
               <img className="jx-hero-photo-r" src={`${ASSETS}/fv-kobayashi.png`} alt="小林 勇大" />
@@ -422,12 +433,6 @@ export default function JimotoAxPage() {
               </div>
             ))}
           </div>
-          <div className="jx-member-steps">
-            <p className="jx-member-steps-title">診断から運用まで、同じ2人が担当します</p>
-            {memberSteps.map(([no, title, body]) => (
-              <div className="jx-member-step" key={no}><span>{no}</span><div><b>{title}</b>{body}</div></div>
-            ))}
-          </div>
         </section>
 
         <section className="jx-way">
@@ -456,23 +461,11 @@ export default function JimotoAxPage() {
           <Label ja="変わること" en="BEFORE / AFTER" />
           <h2 className="jx-h2">仕事のやり方は、<br />こう変わります。</h2>
           <div className="jx-cases-list">
-            {cases.map((item) => (
-              <div className="jx-case" key={item.area}>
-                <div className="jx-case-area">{item.area}</div>
-                <h3>{item.from}<br />{item.to}</h3>
-                <div className="jx-case-before">
-                  <b>BEFORE</b>
-                  <Steps steps={item.before} />
-                  <s>{item.beforeText[0]}</s><br /><s>{item.beforeText[1]}</s>
-                </div>
-                <div className="jx-case-arrow" aria-hidden="true">▼</div>
-                <div className="jx-case-after">
-                  <b>AFTER</b>
-                  <Steps steps={item.after} after />
-                  {item.afterText[0]}<br />{item.afterText[1]}
-                </div>
-              </div>
-            ))}
+            {cases.slice(0, 2).map((item) => <CaseCard item={item} key={item.area} />)}
+            <details className="jx-cases-more">
+              <summary data-cta="cases-more">ほかの業務も見る（現場の報告・見積）</summary>
+              {cases.slice(2).map((item) => <CaseCard item={item} key={item.area} />)}
+            </details>
           </div>
         </section>
 
@@ -566,7 +559,7 @@ export default function JimotoAxPage() {
               <img src={`${ASSETS}/member-ohira.jpg`} alt="大平" loading="lazy" width="56" height="56" />
               <img src={`${ASSETS}/member-kobayashi.jpg`} alt="小林" loading="lazy" width="56" height="56" />
             </div>
-            <p>当日お話を伺うのは、創業者の2人です。<br /><span>合わなければ、そこで終わりで構いません。</span></p>
+            <p>当日は1時間ほど、普段の仕事の流れを伺います。<br /><span>合わなければ、そこで終わりで構いません。</span></p>
           </div>
           <div className="jx-form-know">
             <div className="jx-form-know-tag">診断で分かること</div>
@@ -646,7 +639,7 @@ export default function JimotoAxPage() {
             <img src={`${ASSETS}/member-ohira.jpg`} alt="大平" width="68" height="68" />
             <img src={`${ASSETS}/member-kobayashi.jpg`} alt="小林" width="68" height="68" />
           </div>
-          <p className="jx-side-card-text">この2人が、直接お話を伺います。<br />合わなければ、そこで終わりで構いません。</p>
+          <p className="jx-side-card-text">普段の仕事の流れを伺います。<br />合わなければ、そこで終わりで構いません。</p>
           <BookCta cta="side" />
           <a className="jx-side-card-demo" href="#demo" data-cta="side-demo">まずは実際の画面で見る（1分）</a>
         </div>
