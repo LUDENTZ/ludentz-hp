@@ -96,7 +96,7 @@ const cases = [
     to: '「話したら記録が残る」へ。',
     before: [['person', '商談'], ['doc', '手書きメモ'], ['person', '帰社して日報']],
     beforeText: ['商談の経緯は担当者の頭の中', '帰社してから日報を30分'],
-    after: [['mic', '商談を録画'], ['ai', 'AIが内容を把握'], ['db', '台帳・ToDo・予定へ']],
+    after: [['mic', '商談を録画'], ['ai', 'AIが内容を把握'], ['db', '台帳・ToDo・予定']],
     afterText: ['商談の内容から、次にやることを洗い出す', '台帳・担当者のToDo・カレンダーまで自動で入る'],
   },
   {
@@ -217,6 +217,7 @@ export default function JimotoAxPage() {
   const [concernEdit, setConcernEdit] = useState(null);
   const [status, setStatus] = useState('idle');
   const formStarted = useRef(false);
+  const [barHidden, setBarHidden] = useState(true);
 
   useEffect(() => {
     document.body.dataset.lang = DEFAULTS.lang;
@@ -231,6 +232,21 @@ export default function JimotoAxPage() {
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
+  }, []);
+
+  // スマホの固定バー：ファーストビューを過ぎたら出し、フォームでは隠す
+  useEffect(() => {
+    const hero = document.querySelector('.jx-hero');
+    const formSection = document.getElementById('form');
+    if (!hero || !formSection || !('IntersectionObserver' in window)) return undefined;
+    let heroVisible = true;
+    let formVisible = false;
+    const update = () => setBarHidden(heroVisible || formVisible);
+    const heroObserver = new IntersectionObserver((entries) => { heroVisible = entries[0].isIntersecting; update(); });
+    const formObserver = new IntersectionObserver((entries) => { formVisible = entries[0].isIntersecting; update(); });
+    heroObserver.observe(hero);
+    formObserver.observe(formSection);
+    return () => { heroObserver.disconnect(); formObserver.disconnect(); };
   }, []);
 
   const count = checks.filter(Boolean).length;
@@ -311,13 +327,13 @@ export default function JimotoAxPage() {
                 <div className="jx-hero-card-role">創業者・代表取締役</div>
                 <div className="jx-hero-card-name">大平 葵</div>
                 <div className="jx-hero-card-tag">マーケ・集客のAX</div>
-                <div className="jx-hero-card-desc">PR会社を10年経営。上場企業の新規事業を支援</div>
+                <div className="jx-hero-card-desc">PR会社を10年経営</div>
               </div>
               <div className="jx-hero-card jx-hero-card--r">
                 <div className="jx-hero-card-role">共同創業者・取締役</div>
                 <div className="jx-hero-card-name">小林 勇大</div>
                 <div className="jx-hero-card-tag">営業・管理部門のAX</div>
-                <div className="jx-hero-card-desc">経営コンサル出身。IPO準備で管理部門を管掌</div>
+                <div className="jx-hero-card-desc">IPO準備で管理部門を管掌</div>
               </div>
             </div>
           </div>
@@ -616,7 +632,7 @@ export default function JimotoAxPage() {
 
         <footer className="jx-footer">じもとAXは株式会社LUDENTZのサービスです。<br />© LUDENTZ Inc.　<a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a></footer>
 
-        <div className="jx-mbar">
+        <div className={'jx-mbar' + (barHidden ? ' is-hidden' : '')}>
           <span>無料・<br />オンライン1時間</span>
           <BookCta cta="sticky" className="jx-cta--flat" />
         </div>
