@@ -6017,3 +6017,20 @@ body[data-lang="ja"] .section-title--bilingual {
   .privacy-main header { padding-bottom: 34px; }
   .privacy-main section { margin-top: 40px; }
 }
+
+/* 事業内容の右カード：「詳細を見る」を本文のすぐ下に、押せると分かるボタンとして置く */
+.pillar--secondary .pillar-secondary-link {
+  margin-top: 6px;
+  align-self: stretch;
+  justify-content: space-between;
+  padding: 16px;
+  border: 1px solid var(--ink-0);
+  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.pillar--secondary .pillar-secondary-link:hover { background: var(--ink-0); color: var(--paper); }
