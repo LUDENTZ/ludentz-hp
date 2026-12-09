@@ -164,11 +164,11 @@ function Logo({ large = false }) {
   );
 }
 
-function Label({ ja, en, yellow = false }) {
+function Label({ ja, en, yellow = false, big = false }) {
   return (
-    <div className={'jx-label' + (yellow ? ' jx-label--yellow' : '')}>
-      <span>{ja}</span>
+    <div className={'jx-label' + (yellow ? ' jx-label--yellow' : '') + (big ? ' jx-label--big' : '')}>
       <b>{en}</b>
+      <span>{ja}</span>
     </div>
   );
 }
@@ -326,11 +326,8 @@ export default function JimotoAxPage() {
         <section className="jx-hero">
           <div className="jx-hero-top">
             <p className="jx-hero-for"><span>地方の中小企業（従業員10〜50名）の経営者様へ</span></p>
-            <h1 className="jx-h1">人を増やさずに、<br /><span className="jx-mk">回る会社</span>へ。</h1>
-            <p className="jx-hero-what">
-              <span className="jx-chip">営業の記録</span><span className="jx-chip">受発注</span><span className="jx-chip">日報</span>の<br />
-              入力と転記を、<span className="jx-mk">AIの仕組みに置き換えます。</span>
-            </p>
+            <h1 className="jx-h1">採れないなら、<br /><span className="jx-mk">仕組みで回す。</span></h1>
+            <p className="jx-hero-what">FAXの打ち直し、帰ってからの日報、月末の転記。<br />人がやらなくていい仕事を、<b>AIの仕組みに置き換えます。</b></p>
             <div className="jx-hero-photos">
               <img className="jx-hero-photo-l" src={`${ASSETS}/fv-ohira.png`} alt="大平 葵" />
               <img className="jx-hero-photo-r" src={`${ASSETS}/fv-kobayashi.png`} alt="小林 勇大" />
@@ -349,15 +346,15 @@ export default function JimotoAxPage() {
             </div>
           </div>
           <div className="jx-hero-body">
-            <p className="jx-hero-only">担当するのは、創業者のこの2人だけ。<br />別の担当者に任せることはありません。</p>
-            <p className="jx-hero-note">オンライン1時間・費用0円・日時は送信後に選べます</p>
+            <p className="jx-hero-only">診断から運用まで、創業者のこの2人が担当します。</p>
+            <p className="jx-hero-note">業務診断と試作品まで無料・オンライン1時間</p>
             <BookCta cta="hero" />
             <a className="jx-hero-demo-link" href="#demo" data-cta="hero-demo">まずは実際の画面で見る（1分）</a>
           </div>
         </section>
 
         <section className="jx-why" id="why">
-          <Label ja="なぜ地方なのか" en="WHY LOCAL" />
+          <Label big ja="なぜ地方なのか" en="WHY LOCAL" />
           <div className="jx-why-box">
             <p className="jx-why-vertical">地方が好きで、<br />この仕事をしています。</p>
             <div className="jx-why-body">
@@ -512,7 +509,7 @@ export default function JimotoAxPage() {
         </section>
 
         <section className="jx-story-sec" id="voice">
-          <Label ja="お客様の声" en="VOICE" />
+          <Label big ja="お客様の声" en="VOICE" />
           <div className="jx-story">
             <div className="jx-story-head">
               <div className="jx-story-meta">BtoBサービス業・売上10億円未満／営業の記録と顧客管理</div>
@@ -541,7 +538,7 @@ export default function JimotoAxPage() {
         </section>
 
         <section className="jx-faq" id="faq">
-          <Label ja="よくある質問" en="FAQ" />
+          <Label big ja="よくある質問" en="FAQ" />
           {faqs.map(([question, answer]) => (
             <details key={question}>
               <summary><span>Q.</span> {question}</summary>
