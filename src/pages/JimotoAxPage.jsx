@@ -22,6 +22,23 @@ const toc = [
   ['faq', 'よくある質問'],
 ];
 
+const heroPeople = [
+  {
+    photo: 'fv-ohira.webp',
+    role: '創業者・代表取締役',
+    name: '大平 葵',
+    tag: 'マーケ・集客のAX',
+    text: 'PR会社を創業し、10年経営。広告戦略と運用の実務を経て、いまは自社の業務をAIエージェントで運営。',
+  },
+  {
+    photo: 'fv-kobayashi.webp',
+    role: '共同創業者・取締役',
+    name: '小林 勇大',
+    tag: '営業・管理部門のAX',
+    text: '経営コンサルで企業再生を支援。IPO準備で管理部門を管掌し、いまはCRMと営業の仕組みを設計。',
+  },
+];
+
 const whyReasons = [
   ['一', <>人が足りないぶん、<br />仕組みの効き目が大きい。</>, '採用で埋められない分を、AIの仕組みで埋められます。'],
   ['二', <>長年のやり方が残るぶん、<br />変えた効果が見えやすい。</>, 'FAX、紙の日報、担当者ごとのExcel。置き換えると、浮く時間がはっきり出ます。'],
@@ -328,21 +345,18 @@ export default function JimotoAxPage() {
             <p className="jx-hero-for"><span>地方の中小企業（従業員10〜50名）の経営者様へ</span></p>
             <h1 className="jx-h1">採れないなら、<br /><span className="jx-mk">仕組みで回す。</span></h1>
             <p className="jx-hero-what">FAXの打ち直し、帰ってからの日報、月末の転記。<br />人がやらなくていい仕事を、<b>AIの仕組みに置き換えます。</b></p>
-            <div className="jx-hero-photos">
-              <img className="jx-hero-photo-l" src={`${ASSETS}/fv-ohira.png`} alt="大平 葵" />
-              <img className="jx-hero-photo-r" src={`${ASSETS}/fv-kobayashi.png`} alt="小林 勇大" />
-              <div className="jx-hero-card jx-hero-card--l">
-                <div className="jx-hero-card-role">創業者・代表取締役</div>
-                <div className="jx-hero-card-name">大平 葵</div>
-                <div className="jx-hero-card-tag">マーケ・集客のAX</div>
-                <div className="jx-hero-card-desc">PR会社を10年経営</div>
-              </div>
-              <div className="jx-hero-card jx-hero-card--r">
-                <div className="jx-hero-card-role">共同創業者・取締役</div>
-                <div className="jx-hero-card-name">小林 勇大</div>
-                <div className="jx-hero-card-tag">営業・管理部門のAX</div>
-                <div className="jx-hero-card-desc">IPO準備で管理部門を管掌</div>
-              </div>
+            <div className="jx-hero-people">
+              {heroPeople.map((person) => (
+                <article className="jx-hero-person" key={person.name}>
+                  <img src={`${ASSETS}/${person.photo}`} alt={person.name} width="512" height="512" />
+                  <div className="jx-hero-person-body">
+                    <div className="jx-hero-person-role">{person.role}</div>
+                    <div className="jx-hero-person-name">{person.name}</div>
+                    <div className="jx-hero-person-tag">{person.tag}</div>
+                    <p>{person.text}</p>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
           <div className="jx-hero-body">

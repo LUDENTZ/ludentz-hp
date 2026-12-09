@@ -374,3 +374,15 @@
 .jx-flow-line{width:1px}
 .jx-side-card{border-color:rgba(22,26,24,.2);box-shadow:0 16px 40px rgba(22,26,24,.12)}
 .jx-mbar{border-top:1px solid rgba(22,26,24,.14)}
+
+/* ---------- hero：切り抜かない写真＋紹介文のカード ---------- */
+.jx-hero-top{padding-bottom:18px}
+.jx-hero-people{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jx-hero-person{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px rgba(22,26,24,.12)}
+.jx-hero-person img{display:block;width:100%;height:auto;aspect-ratio:1 / 1;object-fit:cover}
+.jx-hero-person-body{padding:10px 12px 12px;line-height:1.45}
+.jx-hero-person-role{font-size:10px;color:var(--jx-muted)}
+.jx-hero-person-name{font-size:17px;font-weight:900}
+.jx-hero-person-tag{display:inline-block;margin:3px 0 6px;font-size:10px;font-weight:700;background:var(--jx-green);color:var(--jx-paper);padding:1px 6px;border-radius:3px}
+.jx-hero-person p{font-size:11px;line-height:1.7;color:#2E3330}
+.jx-hero-only{margin-top:0}
